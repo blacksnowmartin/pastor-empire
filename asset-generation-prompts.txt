@@ -1,0 +1,49 @@
+PASTOR EMPIRE - IMAGE GENERATION PROMPTS
+
+Use the prompts below to create a cohesive set of game assets. Generate each church stage as a separate image. If the image generator supports reference images, reuse the previous stage image as a reference so the camera, layout, and art style stay consistent.
+
+CHURCH SCENE STYLE
+
+Create a polished 2D illustrated environment for a premium, warm-hearted Kenyan church-building game. Landscape 4:3 composition, fixed eye-level three-quarter view, readable architecture, rich hand-painted detail with clean shapes and soft dimensional lighting. Set the church in a contemporary Kenyan urban neighborhood, with red earth, a few acacia or jacaranda trees, and subtle distant rooftops. Warm sunlight, restrained deep teal, terracotta, green, and honey-gold palette. Keep the lower-left foreground reasonably open for a character overlay. This is a full scene background plate, not a character sprite. No text, lettering, logos, UI, watermark, or foreground character.
+
+For each stage below, use the CHURCH SCENE STYLE prompt and add its stage description:
+
+1. MABATI CHAPEL
+A small, humble chapel made from corrugated metal sheets, simple timber doors, a modest cross, and a few benches outside. Welcoming and lovingly maintained, not run-down.
+
+2. COMMUNITY ASSEMBLY
+A larger neighborhood church with painted plaster walls, a shaded entrance, simple landscaping, and space for families to gather. Preserve the same camera angle and neighborhood as the previous stage.
+
+3. CITY AUDITORIUM
+A substantial contemporary church auditorium with a clear entrance, elegant roofline, warm windows, and a visible urban neighborhood around it. Preserve the same camera angle and neighborhood as the previous stage.
+
+4. COVENANT CATHEDRAL
+A landmark modern Kenyan church with graceful contemporary architecture, subtle locally inspired geometric details, landscaped grounds, and a sense of community achievement. Grand but believable, not a European fantasy cathedral. Preserve the same camera angle and neighborhood as the previous stage.
+
+PASTOR CHARACTER REFERENCE
+
+Full-body 2D game character illustration of a Kenyan pastor in his late 30s, warm and approachable, expressive face, natural proportions, wearing a well-tailored dark teal suit, cream shirt, and subtle gold tie. Three-quarter view facing slightly right, friendly confident posture, hands visible, shoes visible, clean painterly rendering with soft dimensional lighting and crisp readable silhouette. Centered, no cropping, transparent background if supported. No text, props, border, or watermark.
+
+PASTOR IDLE POSE
+
+Using the supplied pastor character reference, create the same Kenyan pastor with the same face, body proportions, hairstyle, suit, colors, and illustration style. Full-body three-quarter view facing slightly right, relaxed idle stance with one hand raised in greeting. Centered, hands and shoes visible, no cropping, transparent background if supported. No text, props, border, or watermark.
+
+PASTOR PREACHING POSE
+
+Using the supplied pastor character reference, create the same Kenyan pastor with the same face, body proportions, hairstyle, suit, colors, and illustration style. Full-body three-quarter view facing slightly right, lively preaching gesture with one hand raised and the other holding a small Bible. Centered, hands and shoes visible, no cropping, transparent background if supported. No text, border, or watermark.
+
+CONGREGATION GROUP
+
+A small group of Kenyan church members worshipping together, varied ages and clothing, joyful but natural expressions, shown from the waist up in a loose group. Readable silhouettes, polished 2D painterly game illustration with soft dimensional lighting, matching the supplied Pastor Empire art reference. Transparent background if supported. No text, border, logos, or watermark.
+
+WORSHIP TEAM
+
+Two-person church worship team for a Kenyan community church: one singer with a microphone and one guitarist, welcoming expressions, contemporary modest clothing. Full-body 2D game illustration with readable silhouettes, polished painterly rendering and soft dimensional lighting, matching the supplied Pastor Empire art reference. Transparent background if supported. No text, logos, border, or watermark.
+
+GENERATION NOTES
+
+- Generate the church stages as separate images, not a four-panel collage.
+- Keep the same camera, perspective, and general neighborhood across all four church stages.
+- Do not let the image generator add signs or readable words; the game UI supplies labels.
+- For transparent character assets, use PNG with alpha if available. If transparency is unavailable, use a plain, evenly lit background that can be removed cleanly.
+- Generate the pastor reference first, then use it as a reference for both poses. Separate pose images are generally easier to use than a generated sprite sheet.
