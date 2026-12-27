@@ -34,6 +34,17 @@ const stages: StageConfig[] = [
   { name: 'Covenant Cathedral', subtitle: 'A kingdom landmark', capacity: 1000, cost: 48000, income: 2.2, asset: 'church4' }
 ]
 
+const gameAssets = {
+  pastorIdle: new URL('../assets/Pastor_in_relaxed_idle_stance_78b80e01.png', import.meta.url).href,
+  pastorPreaching: new URL('../assets/Pastor_preaching_with_raised_hand_860fc4a2.png', import.meta.url).href,
+  congregation: new URL('../assets/Church_members_worshipping_together_3e416b85.png', import.meta.url).href,
+  worshipTeam: new URL('../assets/Church_worship_team_singing_and_8fcc28ae.png', import.meta.url).href,
+  church1: new URL('../assets/Small_corrugated_metal_chapel_9674db7a.jpg', import.meta.url).href,
+  church2: new URL('../assets/Church_building_game_environment…_11de7e50.jpg', import.meta.url).href,
+  church3: new URL('../assets/Church_building_in_urban_neighbo…_c4bc0869.jpg', import.meta.url).href,
+  church4: new URL('../assets/Modern_Kenyan_church_illustratio…_ab8e30c9.jpg', import.meta.url).href
+}
+
 const upgradeDefinitions = [
   { key: 'sermon', name: 'Sermon Craft', detail: 'Increase every offering collected', baseCost: 180, icon: '✦' },
   { key: 'team', name: 'Worship Team', detail: 'Strengthen automatic giving', baseCost: 420, icon: '♫' },
@@ -106,12 +117,14 @@ export class BootScene extends Phaser.Scene {
   }
 
   preload(): void {
-    this.load.svg('sky', 'assets/sky.svg')
-    this.load.svg('pastor', 'assets/pastor.svg')
-    this.load.svg('church1', 'assets/church1.svg')
-    this.load.svg('church2', 'assets/church2.svg')
-    this.load.svg('church3', 'assets/church3.svg')
-    this.load.svg('church4', 'assets/church4.svg')
+    this.load.image('pastorIdle', gameAssets.pastorIdle)
+    this.load.image('pastorPreaching', gameAssets.pastorPreaching)
+    this.load.image('congregation', gameAssets.congregation)
+    this.load.image('worshipTeam', gameAssets.worshipTeam)
+    this.load.image('church1', gameAssets.church1)
+    this.load.image('church2', gameAssets.church2)
+    this.load.image('church3', gameAssets.church3)
+    this.load.image('church4', gameAssets.church4)
   }
 
   create(): void {
@@ -134,8 +147,8 @@ export class MenuScene extends Phaser.Scene {
     glow.fillStyle(0xd7a84b, 0.08)
     glow.fillCircle(990, 300, 220)
 
-    this.add.image(955, 390, 'church2').setScale(1.12).setAlpha(0.9)
-    this.add.image(940, 520, 'pastor').setScale(0.95)
+    this.add.image(955, 390, 'church2').setDisplaySize(720, 540).setAlpha(0.9)
+    this.add.image(940, 510, 'pastorIdle').setScale(0.55)
 
     this.add.text(72, 72, 'PASTOR EMPIRE', {
       fontFamily: 'Georgia, serif', fontSize: '68px', color: '#f7f1df', fontStyle: 'bold'
@@ -200,6 +213,7 @@ export class GameScene extends Phaser.Scene {
   private statTexts: Record<string, Phaser.GameObjects.Text> = {}
   private stageImage?: Phaser.GameObjects.Image
   private pastor?: Phaser.GameObjects.Image
+  private worshipTeam?: Phaser.GameObjects.Image
   private upgradeCards: Phaser.GameObjects.Container[] = []
 
   create(): void {
@@ -256,7 +270,11 @@ export class GameScene extends Phaser.Scene {
     this.add.rectangle(420, 395, 760, 540, 0x101e30).setOrigin(0.5)
 
     const stage = stages[this.state.stageLevel]
-    this.stageImage = this.add.image(420, 350, stage.asset).setScale(0.72)
+    this.stageImage = this.add.image(420, 395, stage.asset).setDisplaySize(720, 540)
+    this.worshipTeam = this.add.image(650, 480, 'worshipTeam')
+      .setDisplaySize(300, 169)
+      .setVisible(this.state.teamLevel > 0)
+    this.add.image(650, 500, 'congregation').setDisplaySize(300, 169)
 
     this.add.rectangle(42, 126, 754, 54, 0x0b1524, 0.92)
       .setOrigin(0)
@@ -268,7 +286,9 @@ export class GameScene extends Phaser.Scene {
       fontFamily: 'Arial, sans-serif', fontSize: '12px', color: '#91a4ba'
     })
 
-    this.pastor = this.add.image(280, 530, 'pastor').setScale(0.78).setInteractive({ useHandCursor: true })
+    this.pastor = this.add.image(280, 420, 'pastorIdle').setScale(0.5)
+      .setInteractive(new Phaser.Geom.Rectangle(540, 20, 330, 730), Phaser.Geom.Rectangle.Contains)
+    this.pastor.input!.cursor = 'pointer'
     this.pastor.on('pointerdown', () => this.collectOfferings())
 
     const preach = this.add.container(450, 540)
@@ -401,7 +421,17 @@ export class GameScene extends Phaser.Scene {
     this.state.offerings += amount
     this.state.faith = Math.min(100, this.state.faith + 0.02)
     if (this.pastor) {
-      this.tweens.add({ targets: this.pastor, scale: 0.86, y: 520, duration: 100, yoyo: true, ease: 'Sine.Out' })
+      this.tweens.killTweensOf(this.pastor)
+      this.pastor.setTexture('pastorPreaching').setScale(0.5)
+      this.tweens.add({
+        targets: this.pastor,
+        scale: 0.53,
+        y: 416,
+        duration: 100,
+        yoyo: true,
+        ease: 'Sine.Out',
+        onComplete: () => this.pastor?.setTexture('pastorIdle')
+      })
     }
     this.createFloat(`+${formatNumber(amount)} KSh`, this.pastor?.x ?? 280, (this.pastor?.y ?? 530) - 80, '#efc85a')
     this.updateAllUI()
@@ -454,6 +484,7 @@ export class GameScene extends Phaser.Scene {
   }
 
   private updateAllUI(): void {
+    this.worshipTeam?.setVisible(this.state.teamLevel > 0)
     this.statTexts.offerings?.setText(formatNumber(this.state.offerings))
     this.statTexts.members?.setText(formatNumber(this.state.members))
     this.statTexts.influence?.setText(this.state.influence.toFixed(1))
